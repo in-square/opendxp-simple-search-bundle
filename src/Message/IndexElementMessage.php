@@ -1,0 +1,12 @@
+<?php
+
+namespace InSquare\OpendxpSimpleSearchBundle\Message;
+
+final readonly class IndexElementMessage
+{
+    public function __construct(
+        public string $type,
+        public int    $id,
+        public bool   $delete = false
+    ) {}
+}

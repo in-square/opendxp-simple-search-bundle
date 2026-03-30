@@ -1,0 +1,57 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    InSquare\OpendxpSimpleSearchBundle\:
+        resource: '../../'
+        exclude:
+            - '../../DependencyInjection/'
+            - '../../Resources/'
+            - '../../InSquareOpendxpSimpleSearchBundle.php'
+
+    InSquare\OpendxpSimpleSearchBundle\Repository\SearchIndexRepository:
+        arguments:
+            $tableName: '%in_square_opendxp_simple_search.table_name%'
+
+    InSquare\OpendxpSimpleSearchBundle\Service\Extractor\DocumentContentExtractor:
+        arguments:
+            $maxContentLength: '%in_square_opendxp_simple_search.max_content_length%'
+
+    InSquare\OpendxpSimpleSearchBundle\Service\Extractor\DocumentExtractorInterface:
+        alias: InSquare\OpendxpSimpleSearchBundle\Service\Extractor\DocumentContentExtractor
+
+    InSquare\OpendxpSimpleSearchBundle\Service\Extractor\ObjectExtractorRegistry:
+
+    InSquare\OpendxpSimpleSearchBundle\Service\Indexer:
+        arguments:
+            $maxContentLength: '%in_square_opendxp_simple_search.max_content_length%'
+
+    InSquare\OpendxpSimpleSearchBundle\Service\SearchService:
+        arguments:
+            $tableName: '%in_square_opendxp_simple_search.table_name%'
+            $snippetLength: '%in_square_opendxp_simple_search.snippet_length%'
+            $useBooleanMode: '%in_square_opendxp_simple_search.use_boolean_mode%'
+            $minSearchLength: '%in_square_opendxp_simple_search.min_search_length%'
+
+    InSquare\OpendxpSimpleSearchBundle\Service\Resolver\SimpleLocaleResolver:
+        arguments:
+            $locales: '%in_square_opendxp_simple_search.locales%'
+
+    InSquare\OpendxpSimpleSearchBundle\Service\Resolver\SimpleSiteResolver:
+        arguments:
+            $sites: '%in_square_opendxp_simple_search.sites%'
+
+    InSquare\OpendxpSimpleSearchBundle\Service\Resolver\LocaleResolverInterface:
+        alias: InSquare\OpendxpSimpleSearchBundle\Service\Resolver\SimpleLocaleResolver
+
+    InSquare\OpendxpSimpleSearchBundle\Service\Resolver\SiteResolverInterface:
+        alias: InSquare\OpendxpSimpleSearchBundle\Service\Resolver\SimpleSiteResolver
+
+    InSquare\OpendxpSimpleSearchBundle\EventSubscriber\OpendxpIndexSubscriber:
+        arguments:
+            $indexDocuments: '%in_square_opendxp_simple_search.index_documents%'
+            $indexObjects: '%in_square_opendxp_simple_search.index_objects%'
+        tags:
+            - { name: kernel.event_subscriber }
